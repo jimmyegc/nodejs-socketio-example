@@ -1,0 +1,34 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chat Socket.IO</title>
+  </head>
+  <body>
+    <h2>Chat en tiempo real</h2>
+    <input id="mensaje" placeholder="Escribe algo..." />
+    <button onclick="enviar()">Enviar</button>
+    <ul id="mensajes"></ul>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+      const socket = io();
+
+      const input = document.getElementById("mensaje");
+      const mensajes = document.getElementById("mensajes");
+
+      function enviar() {
+        const msg = input.value;
+        socket.emit("mensaje", msg);
+        input.value = "";
+      }
+
+      socket.on("mensaje", (data) => {
+        const li = document.createElement("li");
+        li.textContent = data;
+        mensajes.appendChild(li);
+      });
+    </script>
+  </body>
+</html>
